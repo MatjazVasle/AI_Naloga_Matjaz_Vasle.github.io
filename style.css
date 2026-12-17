@@ -1,0 +1,503 @@
+/* Black Myth: Wukong – oblikovanje */
+
+/* Barve so shranjene v spremenljivkah, da jih lahko spremeniš na enem mestu */
+:root {
+  --crna: #14100d;
+  --lak: #1e1612;
+  --zlata: #c8a24a;
+  --cinober: #a8362a;
+  --papir: #eadfc8;
+  --bled: #a89a80;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  background-color: var(--crna);
+  color: var(--papir);
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-size: 1.2rem;
+  line-height: 1.7;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  overflow-wrap: break-word; /* dolga beseda se ob veliki povečavi prelomi, ne štrli čez rob */
+}
+
+/* Naslovi */
+h1, h2, h3, .logo, .gumb, th, caption {
+  font-family: "Cinzel", Georgia, "Times New Roman", serif;
+}
+h1 {
+  font-size: clamp(2.6rem, 7vw, 5.2rem);
+  font-weight: 700;
+  line-height: 1.05;
+  margin: 0 0 1.4rem;
+  color: var(--zlata);
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.8);
+}
+h2 {
+  font-size: 2.2rem;
+  font-weight: 500;
+  color: var(--zlata);
+  margin: 0 0 1.8rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid rgba(200, 162, 74, 0.4);
+}
+h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0.8rem 0 0.5rem;
+}
+
+p { max-width: 68ch; margin: 0 0 1.2rem; }
+strong { color: var(--zlata); font-weight: 600; }
+
+a {
+  color: var(--zlata);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 0.3s;
+}
+a:hover { color: #f0d68a; }
+a:focus-visible { outline: 2px solid var(--zlata); outline-offset: 4px; }
+
+/* Glava in navigacija */
+#glava {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  padding: 0.9rem 5%;
+  background-color: rgba(20, 16, 13, 0.93);
+  border-bottom: 1px solid rgba(200, 162, 74, 0.35);
+}
+.logo {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+nav a {
+  color: var(--papir);
+  font-size: 1.05rem;
+  text-decoration: none;
+  margin-left: 1.6rem;
+}
+nav a:hover { color: var(--zlata); }
+
+/* Uvodni razdelek s sliko ozadja */
+#hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 88vh;
+  padding: 4rem 8%;
+  background-color: var(--lak);
+  background-image:
+    linear-gradient(90deg, rgba(20, 16, 13, 0.9) 0%, rgba(20, 16, 13, 0.3) 60%, rgba(20, 16, 13, 0.1) 100%),
+    linear-gradient(to bottom, transparent 70%, var(--crna)),
+    url("images/ozadje.svg");
+  background-size: cover;
+  background-position: center bottom;
+}
+.hero-besedilo { position: relative; z-index: 1; max-width: 640px; }
+.podnaslov { font-size: 1.5rem; margin-bottom: 2.2rem; }
+.znaki {
+  position: absolute;
+  right: 9%;
+  top: 50%;
+  transform: translateY(-55%);
+  margin: 0;
+  writing-mode: vertical-rl;
+  font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
+  font-size: clamp(5rem, 14vw, 12rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  color: rgba(234, 223, 200, 0.15);
+}
+
+/* Gumbi */
+.gumb {
+  display: inline-block;
+  padding: 0.75rem 2rem;
+  margin: 0 1rem 0.8rem 0;
+  background-color: var(--cinober);
+  color: var(--papir);
+  border: 1px solid var(--cinober);
+  border-radius: 2px;
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+.gumb:hover {
+  background-color: transparent;
+  border-color: var(--zlata);
+  color: var(--zlata);
+  box-shadow: 0 0 20px rgba(200, 162, 74, 0.35);
+}
+.gumb-drugi { background-color: transparent; border-color: var(--zlata); color: var(--zlata); }
+.gumb-drugi:hover { background-color: var(--zlata); color: var(--crna); }
+
+/* Razdelki */
+.razdelek {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 5rem 0 1rem;
+}
+.dve-koloni {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+/* Tabela */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--lak);
+  border: 1px solid rgba(200, 162, 74, 0.4);
+  font-size: 1.1rem;
+}
+caption {
+  padding-bottom: 0.6rem;
+  color: var(--zlata);
+  font-size: 1.1rem;
+  text-align: left;
+}
+th {
+  padding: 0.8rem 1rem;
+  background-color: var(--cinober);
+  font-weight: 500;
+  text-align: left;
+}
+td { padding: 0.75rem 1rem; border-top: 1px solid rgba(200, 162, 74, 0.2); }
+td:first-child { width: 38%; color: var(--bled); }
+tr:hover td { background-color: rgba(200, 162, 74, 0.08); }
+
+/* Plošče z značilnostmi */
+.plosce {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+.plosca {
+  padding: 1.8rem;
+  background-color: var(--lak);
+  border: 1px solid rgba(200, 162, 74, 0.35);
+  border-top: 3px solid var(--cinober);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.plosca:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6), 0 0 24px rgba(200, 162, 74, 0.15);
+}
+.plosca p { margin: 0; }
+.pecat {
+  display: inline-block;
+  width: 3rem;
+  padding: 0.3rem 0;
+  background-color: var(--cinober);
+  color: var(--papir);
+  border-radius: 3px;
+  font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* Seznami */
+ul, ol { max-width: 68ch; margin: 0 0 1.5rem; padding-left: 1.4rem; }
+li { margin-bottom: 0.7rem; padding-left: 0.4rem; }
+li::marker { color: var(--cinober); font-weight: 700; }
+
+/* Galerija */
+.galerija { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+figure { margin: 0; }
+img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  border: 1px solid rgba(200, 162, 74, 0.5);
+  border-radius: 8px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+figcaption { margin-top: 0.7rem; color: var(--bled); font-size: 1rem; font-style: italic; text-align: center; }
+
+/* Vodoravna črta in noga */
+hr {
+  width: 60%;
+  max-width: 500px;
+  height: 1px;
+  margin: 5rem auto 2rem;
+  border: 0;
+  background-image: linear-gradient(90deg, transparent, var(--zlata), transparent);
+}
+footer { padding: 1rem 5% 3rem; color: var(--bled); font-size: 1rem; text-align: center; }
+footer p { max-width: none; }
+footer a { margin: 0 1rem; }
+
+/* Prilagoditev za telefone in tablice (50em = 800 px pri običajni pisavi) */
+@media (max-width: 50em) {
+  .dve-koloni, .plosce, .galerija { grid-template-columns: 1fr; }
+  #hero { padding: 3rem 6%; }
+  .znaki { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto; }
+}
+
+/* ---- Dodatki: kazalo, definicijski seznam, velike tabele, gumb Na vrh ---- */
+.kazalo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.8rem;
+}
+.kazalo a {
+  padding: 0.7rem 1.1rem;
+  background-color: var(--lak);
+  color: var(--papir);
+  border: 1px solid rgba(200, 162, 74, 0.35);
+  border-left: 3px solid var(--cinober);
+  text-decoration: none;
+  transition: all 0.3s;
+}
+.kazalo a:hover { border-color: var(--zlata); color: var(--zlata); background-color: #261b15; }
+
+dl { max-width: 820px; margin: 0; }
+dt {
+  margin-top: 1.4rem;
+  color: var(--zlata);
+  font-family: "Cinzel", Georgia, "Times New Roman", serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+dd { margin: 0.3rem 0 0; padding-left: 1rem; border-left: 2px solid var(--cinober); }
+
+.velika { margin-bottom: 1.5rem; }
+.velika td:first-child { width: 24%; color: var(--zlata); font-weight: 600; }
+.opomba { color: var(--bled); font-size: 1rem; font-style: italic; }
+h3 { color: var(--zlata); }
+
+/* Gumb »Na vrh«: prilepljen v spodnji desni kot okna, brez odmika od desnega in spodnjega roba.
+   Kjer brskalnik zna (Chrome, Edge, Safari), je ob odprtju strani skrit in se prikaže šele,
+   ko se pomakneš navzdol (glej spodaj); drugje je viden ves čas. */
+.na-vrh {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  padding: 0.55rem 1.1rem 0.6rem 1.2rem;
+  background-color: var(--cinober);
+  color: var(--papir);
+  border: 1px solid var(--zlata);
+  border-width: 1px 0 0 1px;                 /* rob samo tam, kjer gumb ne sega do roba okna */
+  border-radius: 8px 0 0 0;                  /* zaobljen je samo zgornji levi kot */
+  font-family: "Cinzel", Georgia, "Times New Roman", serif;
+  font-size: 0.85rem;
+  text-decoration: none;
+  box-shadow: -6px -6px 22px rgba(0, 0, 0, 0.55);
+  transition: background-color 0.3s;
+}
+.na-vrh:hover { background-color: #c4463a; color: var(--papir); }
+
+/* Prikaz ob pomiku (samo CSS): gumb je na vrhu strani neviden in se med 15 % in 40 % višine okna
+   pomika navzdol postopoma pokaže. Pri zmanjšanem gibanju se animacija ne uporabi, gumb je viden ves čas. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .na-vrh {
+      animation: na-vrh-pokazi linear both;
+      animation-timeline: scroll(root block);   /* mora biti za animation */
+      animation-range: 15vh 40vh;
+    }
+    @keyframes na-vrh-pokazi {
+      from { opacity: 0; visibility: hidden; }
+      to { opacity: 1; visibility: visible; }
+    }
+  }
+}
+
+/* Majhen podpis avtorja v spodnjem levem kotu: komaj viden, ne moti branja in ne ujame klikov */
+.podpis {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  z-index: 8;                                /* pod glavo in temnim ozadjem menija */
+  padding: 0.2rem 0.7rem 0.25rem 0.6rem;
+  background-color: rgba(20, 16, 13, 0.96);  /* skoraj polno, da besedilo pod podpisom ne sije skozi */
+  border-radius: 0 6px 0 0;
+  color: rgba(168, 154, 128, 0.8);           /* prigaseno, a še vedno berljivo */
+  font-family: "Cinzel", Georgia, "Times New Roman", serif;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+/* ---- Spustni meni (samo HTML in CSS, brez JavaScripta) ----
+   Na širokem zaslonu ostanejo povezave v vrsti kot prej. Ko zaslon ali povečava postane
+   preozek (pri običajni pisavi pod 58em = 928 px), vrstico zamenja gumb »Meni«, ki odpre
+   seznam vseh razdelkov. Meja je v em, ne v px, zato se meni vklopi tudi, če v brskalniku
+   povečaš samo pisavo. Odpiranje in zapiranje poganja :target (glej komentar v index.html). */
+.meni-sidro, .meni-gumb, .meni-ozadje { display: none; }
+.meni-ozadje {
+  position: fixed;
+  top: 0; right: 0; bottom: 0; left: 0;
+  z-index: 9;                              /* pod glavo (10), nad vsebino */
+  background-color: rgba(8, 5, 3, 0.65);
+}
+@keyframes meni-spust {
+  from { opacity: 0; transform: translateY(-0.6rem); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 58em) {
+  html { scroll-padding-top: 3.5rem; }
+
+  /* Glava: v eni vrstici logotip levo in gumb Meni desno */
+  #glava { flex-wrap: nowrap; gap: 0.5rem 1rem; padding: 0.5rem 5%; }
+  .logo { min-width: 0; line-height: 1.25; }   /* dolg naslov se lahko prelomi v dve vrstici */
+
+  /* Gumb Meni / Zapri: na istem mestu, visok vsaj 44 px, da ga zlahka zadeneš s prstom */
+  .meni-gumb {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    color: var(--zlata);
+    border: 1px solid var(--zlata);
+    border-radius: 2px;
+    font-family: "Cinzel", Georgia, "Times New Roman", serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+    line-height: 1;
+    text-decoration: none;
+    transition: background-color 0.3s, color 0.3s;
+  }
+  .meni-gumb:hover { background-color: var(--zlata); color: var(--crna); }
+  .meni-zapri { display: none; }
+  .meni-gumb::before {                       /* ikona: tri črte */
+    content: "";
+    width: 1.1rem;
+    height: 0.8rem;
+    background:
+      linear-gradient(currentColor, currentColor) top / 100% 2px no-repeat,
+      linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+      linear-gradient(currentColor, currentColor) bottom / 100% 2px no-repeat;
+  }
+  .meni-zapri::before {                      /* ikona: križec */
+    width: 0.9rem;
+    height: 0.9rem;
+    background:
+      linear-gradient(45deg, transparent calc(50% - 1px), currentColor calc(50% - 1px), currentColor calc(50% + 1px), transparent calc(50% + 1px)),
+      linear-gradient(-45deg, transparent calc(50% - 1px), currentColor calc(50% - 1px), currentColor calc(50% + 1px), transparent calc(50% + 1px));
+  }
+
+  /* Spustni seznam: pod glavo čez celo širino. Če je zaslon nizek (velika povečava),
+     se seznam drsi v svojem okvirju, zato nobena povezava ne ostane skrita. */
+  #glava nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: 90vh;                        /* rezerva za starejše brskalnike */
+    max-height: calc(100vh - 100%);          /* 100 % = višina glave */
+    max-height: calc(100dvh - 100%);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 0.5rem;
+    padding: 0.8rem 5% 1.2rem;
+    background-color: #1a130f;
+    border-bottom: 1px solid rgba(200, 162, 74, 0.5);
+    box-shadow: 0 26px 40px rgba(0, 0, 0, 0.7);
+  }
+  #glava nav a {
+    display: block;
+    margin: 0;
+    padding: 0.7rem 1rem;
+    min-height: 2.75rem;
+    background-color: var(--lak);
+    border: 1px solid rgba(200, 162, 74, 0.35);
+    border-left: 3px solid var(--cinober);
+    color: var(--papir);
+    font-size: 1.1rem;
+    line-height: 1.4;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+  }
+  #glava nav a:hover { background-color: #261b15; border-color: var(--zlata); color: var(--zlata); }
+  #glava nav a:focus-visible { outline-offset: -4px; }
+
+  /* Ko je naslov #meni-odprt izbran, se meni prikaže */
+  #meni-odprt:target ~ #glava nav { display: grid; animation: meni-spust 0.2s ease-out; }
+  #meni-odprt:target ~ #glava .meni-odpri { display: none; }
+  #meni-odprt:target ~ #glava .meni-zapri { display: inline-flex; }
+  #meni-odprt:target ~ .meni-ozadje { display: block; }   /* klik zunaj menija ga zapre */
+  #meni-odprt:target ~ .na-vrh { display: none; }         /* gumb Na vrh ne prekriva seznama */
+}
+
+/* ---- Optimizacija za telefone (zaslon do 700 px = 43,75em) ---- */
+@media (max-width: 43.75em) {
+  html { scroll-padding-top: 4.5rem; }
+  body { font-size: 1.1rem; line-height: 1.65; }
+
+  /* Glava: manjši logotip (povezave so v spustnem meniju, glej zgoraj) */
+  .logo { font-size: 1rem; }
+
+  /* Uvod: pokončna slika zgoraj (luna in junak), besedilo pod njo */
+  #hero {
+    align-items: flex-start;
+    min-height: 0;
+    padding: 72vw 6% 2.5rem;
+    background-color: #120c09;
+    background-image:
+      linear-gradient(to bottom, rgba(18, 12, 9, 0) 0%, rgba(18, 12, 9, 0) 38%, rgba(18, 12, 9, 0.7) 52%, #120c09 66%),
+      url("images/ozadje-telefon.svg");
+    background-size: 100% auto;
+    background-position: top center;
+    background-repeat: no-repeat;
+  }
+  h1 { font-size: clamp(2rem, 9.5vw, 2.8rem); margin-bottom: 1rem; }
+  .podnaslov { font-size: 1.1rem; margin-bottom: 1.5rem; }
+  .gumb { padding: 0.7rem 1.2rem; margin: 0 0.5rem 0.7rem 0; font-size: 0.95rem; }
+
+  /* Razdelki in besedilo */
+  .razdelek { padding-top: 3rem; }
+  h2 { font-size: 1.7rem; margin-bottom: 1.3rem; padding-bottom: 0.6rem; }
+  h3 { font-size: 1.1rem; }
+  .dve-koloni { gap: 1.5rem; }
+  .dve-koloni > * { min-width: 0; }
+  .plosca { padding: 1.3rem; }
+  ul, ol { padding-left: 1.2rem; }
+  hr { margin: 3rem auto 1.5rem; }
+
+  /* Kazalo v dveh stolpcih */
+  .kazalo { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+  .kazalo a { padding: 0.6rem 0.8rem; font-size: 0.95rem; }
+
+  /* Tabele: tri stolpci se prilegajo zaslonu (manjše glave in robovi), da noben stolpec ne ostane odrezan.
+     Pri še večji povečavi se tabela drsi v svojem okvirju, stran se ne premika vstran. */
+  table { font-size: 1rem; }
+  th { font-size: 0.8rem; letter-spacing: 0; }
+  th, td { padding: 0.6rem 0.5rem; }
+  .tabela-okvir { overflow-x: auto; margin-bottom: 1.5rem; }
+  .tabela-okvir:focus-visible { outline: 2px solid var(--zlata); outline-offset: 2px; }
+  .siroka { margin-bottom: 0; }
+
+  .na-vrh { padding: 0.5rem 0.9rem 0.55rem 1rem; font-size: 0.8rem; }   /* ostane v kotu, brez odmika */
+}

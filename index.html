@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14100d">
+<title>Black Myth: Wukong – predstavitev igre</title>
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<!-- Povezava na ločeno datoteko CSS -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Spustni meni brez JavaScripta (samo HTML in CSS):
+     - gumb »Meni« vodi na skriti element #meni-odprt, CSS (:target) takrat pokaže seznam razdelkov;
+     - vsaka druga povezava (razdelek, logotip, »Zapri«, temno ozadje) naslov spremeni, zato se meni zapre sam.
+     Na širokem zaslonu so povezave kot prej v vrsti, gumb in ozadje pa sta skrita. -->
+<span id="meni-odprt" class="meni-sidro"></span>
+<span id="meni-zaprt" class="meni-sidro"></span>
+<a class="meni-ozadje" href="#meni-zaprt" tabindex="-1" aria-hidden="true"></a>
+
+<!-- Zgornja vrstica z navigacijo (povezave skočijo na razdelke z ustreznim id) -->
+<header id="glava">
+  <a class="logo" href="#hero">Black Myth: Wukong</a>
+  <a class="meni-gumb meni-odpri" href="#meni-odprt">Meni</a>
+  <a class="meni-gumb meni-zapri" href="#meni-zaprt">Zapri</a>
+  <nav aria-label="Glavni meni">
+    <a href="#kazalo">Kazalo</a>
+    <a href="#igra">O igri</a>
+    <a href="#liki">Liki</a>
+    <a href="#boj">Boj</a>
+    <a href="#razvoj">Razvoj</a>
+    <a href="#zahteve">Zahteve</a>
+    <a href="#vprasanja">Vprašanja</a>
+    <a href="#galerija">Galerija</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- Uvodni razdelek -->
+<section id="hero">
+  <div class="hero-besedilo">
+    <h1>Black Myth: Wukong</h1>
+    <p class="podnaslov"><em>Legenda o Opičjem kralju v zahtevni akcijski pustolovščini, ki združuje kitajsko mitologijo in vrhunsko grafiko.</em></p>
+    <a class="gumb" href="#igra">Odkrij igro</a>
+    <a class="gumb gumb-drugi" href="https://store.steampowered.com/app/2358720/Black_Myth_Wukong/" target="_blank" rel="noopener">Ogled na Steamu</a>
+  </div>
+  <p class="znaki" aria-hidden="true">悟空</p>
+</section>
+
+<!-- Kazalo vsebine: vsaka povezava skoči na razdelek z istim id -->
+<section id="kazalo" class="razdelek">
+  <h2>Kazalo</h2>
+  <div class="kazalo">
+    <a href="#igra">O igri</a><a href="#zgodba">Zgodba</a><a href="#roman">Potovanje na zahod</a>
+    <a href="#liki">Liki in šefi</a><a href="#znacilnosti">Značilnosti</a><a href="#boj">Bojne drže</a>
+    <a href="#carovnije">Čarovnije</a><a href="#oprema">Oprema in viri</a><a href="#razvoj">Razvoj in izid</a>
+    <a href="#sprejem">Sprejem in uspeh</a><a href="#zahteve">Sistemske zahteve</a><a href="#nasveti">Nasveti</a>
+    <a href="#galerija">Galerija</a><a href="#vprasanja">Pogosta vprašanja</a>
+  </div>
+</section>
+
+<section id="igra" class="razdelek">
+  <h2>O igri</h2>
+  <div class="dve-koloni">
+    <div>
+      <p><strong>Black Myth: Wukong</strong> je akcijska igra vlog kitajskega studia Game Science, ki je izšla 20. avgusta 2024. Temelji na romanu <em>Potovanje na zahod</em> iz 16. stoletja, v katerem nastopa legendarni Opičji kralj Sun Wukong.</p>
+      <p>Igralec prevzame vlogo junaka, imenovanega Izbranec (angl. <em>Destined One</em>). Na poti skozi gozdove, gore in templje se bori z demoni, mitskimi bitji in mogočnimi šefi, ki so vsak zase posebej oblikovan izziv.</p>
+      <p>Igra je enoigralska in igralca vodi skozi več poglavij z različnimi okolji, od gozdov in puščav do zasneženih gora. Pokrajine in zgradbe so navdihnjene s pravimi kitajskimi kraji in arhitekturo.</p>
+    </div>
+    <table>
+      <caption>Osnovni podatki</caption>
+      <tr><th>Podatek</th><th>Podrobnosti</th></tr>
+      <tr><td>Razvijalec</td><td>Game Science</td></tr>
+      <tr><td>Žanr</td><td>Akcijska igra vlog</td></tr>
+      <tr><td>Izid</td><td>20. avgust 2024</td></tr>
+      <tr><td>Platforme</td><td>PC, PlayStation 5, Xbox Series X|S</td></tr>
+      <tr><td>Pogon</td><td>Unreal Engine 5</td></tr>
+      <tr><td>Način igre</td><td>Enoigralski</td></tr>
+      <tr><td>Pogled</td><td>Tretja oseba</td></tr>
+      <tr><td>Predloga</td><td>Roman Potovanje na zahod</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="zgodba" class="razdelek">
+  <h2>Zgodba</h2>
+  <p>Po veliki bitki z nebeškimi silami je legenda o Opičjem kralju skoraj utonila v pozabo. Izbranec se zato odpravi na dolgo pot in išče šest relikvij, povezanih z Wukongovo zapuščino.</p>
+  <p>Zgodba je razdeljena na poglavja. V njih igralec spoznava junake in zlikovce iz klasičnih kitajskih mitov, ki jih igra predstavi v novi, mračni in zelo atmosferični podobi.</p>
+  <p>Med poglavji se pojavijo prizori, ki spominjajo na tradicionalno kitajsko slikarstvo. Z njimi igra pripoveduje zgodbo na način, ki je blizu kitajski ljudski umetnosti.</p>
+</section>
+
+<section id="roman" class="razdelek">
+  <h2>Potovanje na zahod</h2>
+  <p>Roman <em>Potovanje na zahod</em>, ki ga pripisujejo pisatelju Wu Cheng'enu, spada med štiri klasične romane kitajske književnosti. Pripoveduje o menihu, ki se odpravi v Indijo po svete spise, na poti pa ga varujejo trije nenavadni spremljevalci.</p>
+  <p>Igra ne ponavlja romana, ampak ga dopolnjuje z novo zgodbo. Kdor roman pozna, bo v njej prepoznal številne namige, imena in prizorišča.</p>
+  <ul>
+    <li><strong>Sun Wukong</strong> – Opičji kralj, spreten bojevnik z magično palico in sposobnostjo preobrazbe.</li>
+    <li><strong>Tang Sanzang</strong> – menih, ki potuje po svete spise.</li>
+    <li><strong>Zhu Bajie</strong> – prešičji demon, znan po svojem apetitu.</li>
+    <li><strong>Sha Wujing</strong> – nekdanji nebeški general, ki postane menihov spremljevalec.</li>
+  </ul>
+</section>
+
+<section id="liki" class="razdelek">
+  <h2>Liki in šefi</h2>
+  <p>Vsako poglavje prinese nova mitska bitja. Večji boji so zasnovani kot dvoboji, v katerih se moraš naučiti nasprotnikovih potez.</p>
+  <dl>
+    <dt>Izbranec</dt>
+    <dd>Glavni junak in igralčev lik. Bojuje se s palico in se uči moči premaganih šefov.</dd>
+    <dt>Sun Wukong</dt>
+    <dd>Legendarni Opičji kralj, okrog katerega se vrti vsa zgodba.</dd>
+    <dt>Črni medved (Black Bear Guai)</dt>
+    <dd>Mogočen demon iz začetnega dela igre in eden prvih večjih izzivov.</dd>
+    <dt>Rumeni vetrni mudrec (Yellow Wind Sage)</dt>
+    <dd>Gospodar puščavskih krajev, znan po vetrovih in pesku.</dd>
+    <dt>Erlang Shen</dt>
+    <dd>Nebeški bojevnik iz kitajskih mitov in eden od mogočnih nasprotnikov proti koncu igre.</dd>
+  </dl>
+</section>
+
+<section id="znacilnosti" class="razdelek">
+  <h2>Značilnosti igranja</h2>
+  <div class="plosce">
+    <div class="plosca">
+      <span class="pecat">棍</span>
+      <h3>Borba s palico</h3>
+      <p>Glavno orožje je palica, ki jo je mogoče uporabljati v več bojnih držah. Hitri sunki, močni udarci in obramba zahtevajo natančen občutek za ritem.</p>
+    </div>
+    <div class="plosca">
+      <span class="pecat">法</span>
+      <h3>Čarovnije</h3>
+      <p>Izbranec obvlada čarovnije, kot sta zamrznitev nasprotnika in korak po oblaku. Pravi trenutek za uporabo lahko obrne potek boja.</p>
+    </div>
+    <div class="plosca">
+      <span class="pecat">变</span>
+      <h3>Preobrazbe</h3>
+      <p>Po vzoru Opičjega kralja se lahko junak za kratek čas spremeni v drugo bitje in si pridobi njegove moči.</p>
+    </div>
+  </div>
+  <ul>
+    <li>Zahtevni boji z mitološkimi šefi</li>
+    <li>Raziskovanje obsežnih kitajskih pokrajin</li>
+    <li>Nadgrajevanje orožja in opreme</li>
+    <li>Izjemna grafika na pogonu Unreal Engine 5</li>
+    <li>Enoigralska izkušnja brez spletnega igranja</li>
+    <li>Glasba in zvok, navdihnjena s tradicionalno kitajsko glasbo</li>
+  </ul>
+</section>
+
+<section id="boj" class="razdelek">
+  <h2>Bojne drže</h2>
+  <p>Izbranec se bori s palico, ki jo lahko uporablja v treh držah. Med njimi preklaplja sproti, zato je spreten igralec tisti, ki držo zamenja ob pravem trenutku.</p>
+  <div class="tabela-okvir" tabindex="0" role="region" aria-label="Tabela: tri drže borbe s palico"><table class="velika siroka">
+    <caption>Tri drže borbe s palico</caption>
+    <tr><th>Drža</th><th>Značilnost</th><th>Kdaj jo uporabiti</th></tr>
+    <tr><td>Smash</td><td>Močni, počasnejši udarci, ki jih je mogoče napolniti.</td><td>Za velike poškodbe, ko ima nasprotnik odprto obrambo.</td></tr>
+    <tr><td>Pillar</td><td>Palica deluje kot opora za skoke in hitre obrate.</td><td>Za gibljiv boj in izogibanje napadom.</td></tr>
+    <tr><td>Thrust</td><td>Hitri sunki z velikim dosegom.</td><td>Za boj iz razdalje in hiter pritisk.</td></tr>
+  </table></div>
+</section>
+
+<section id="carovnije" class="razdelek">
+  <h2>Čarovnije</h2>
+  <p>Poleg palice ima Izbranec na voljo magične veščine, ki porabljajo mano. Vsaka ima svojo vlogo v boju.</p>
+  <table class="velika">
+    <caption>Pet čarovnij</caption>
+    <tr><th>Čarovnija</th><th>Učinek</th></tr>
+    <tr><td>Immobilize</td><td>Nasprotnika za kratek čas zamrzne na mestu.</td></tr>
+    <tr><td>Cloud Step</td><td>Junak za hip izgine in pusti za seboj vabo.</td></tr>
+    <tr><td>Rock Solid</td><td>Za kratek čas zaščiti junaka pred napadi.</td></tr>
+    <tr><td>Pluck of Many</td><td>Iz dlak ustvari klone, ki napadajo skupaj z junakom.</td></tr>
+    <tr><td>Ring of Fire</td><td>Okoli junaka zagori ogenj, ki rani bližnje nasprotnike.</td></tr>
+  </table>
+</section>
+
+<section id="oprema" class="razdelek">
+  <h2>Oprema in viri</h2>
+  <p>Napredek v igri temelji na zbiranju virov in nadgrajevanju opreme.</p>
+  <ul>
+    <li><strong>Zdravilna buča</strong> – glavni vir zdravljenja med bojem; zalogo obnoviš ob počitku.</li>
+    <li><strong>Will</strong> – valuta, ki jo dobiš z zmagami nad nasprotniki in jo porabiš za razvoj junaka.</li>
+    <li><strong>Iskre (Sparks)</strong> – material za nadgradnjo orožja in oklepa.</li>
+    <li><strong>Orožje in oklepi</strong> – dajejo različne bonuse in omogočajo drugačne sloge igranja.</li>
+    <li><strong>Duhovi in preobrazbe</strong> – moči, ki jih pridobiš s porazom nekaterih šefov.</li>
+  </ul>
+</section>
+
+<section id="razvoj" class="razdelek">
+  <h2>Razvoj in izid</h2>
+  <p>Igro je razvil kitajski studio Game Science. Že prvi dolg prikaz igranja leta 2020 je pritegnil pozornost igralcev po vsem svetu.</p>
+  <table class="velika">
+    <caption>Pomembnejši mejniki</caption>
+    <tr><th>Datum</th><th>Dogodek</th></tr>
+    <tr><td>2014</td><td>Ustanovitev studia Game Science.</td></tr>
+    <tr><td>20. 8. 2020</td><td>Objava prvega dolgega prikaza igranja.</td></tr>
+    <tr><td>20. 8. 2024</td><td>Izid za PC in PlayStation 5.</td></tr>
+    <tr><td>Avgust 2024</td><td>Več kot 10 milijonov prodanih izvodov v prvih treh dneh.</td></tr>
+    <tr><td>Dec. 2024</td><td>Nagrada Players' Voice na podelitvi The Game Awards.</td></tr>
+  </table>
+</section>
+
+<section id="sprejem" class="razdelek">
+  <h2>Sprejem in uspeh</h2>
+  <p>Igra je ob izidu postala svetovni uspeh in velja za enega najpomembnejših kitajskih izdelkov v svetu video iger. Na Steamu je presegla dva milijona hkratnih igralcev.</p>
+  <p>Kritiki so najbolj pohvalili grafiko, umetniško zasnovo in boje s šefi. Kot slabost so nekateri omenjali veliko zahtevnost in občasne tehnične težave.</p>
+</section>
+
+<section id="zahteve" class="razdelek">
+  <h2>Sistemske zahteve</h2>
+  <p>Za igranje na računalniku je priporočljiv zmogljiv računalnik s hitrim diskom SSD.</p>
+  <div class="tabela-okvir" tabindex="0" role="region" aria-label="Tabela: zahteve za PC"><table class="velika siroka">
+    <caption>Zahteve za PC</caption>
+    <tr><th>Komponenta</th><th>Minimalno</th><th>Priporočeno</th></tr>
+    <tr><td>Operacijski sistem</td><td>Windows 10 (64-bit)</td><td>Windows 10 (64-bit)</td></tr>
+    <tr><td>Procesor</td><td>Intel Core i5-8400 ali AMD Ryzen 5 1600</td><td>Intel Core i7-9700 ali AMD Ryzen 5 5500</td></tr>
+    <tr><td>Grafična kartica</td><td>NVIDIA GTX 1060 6 GB ali AMD RX 580 8 GB</td><td>NVIDIA RTX 2060 ali AMD RX 5700 XT</td></tr>
+    <tr><td>Pomnilnik (RAM)</td><td>16 GB</td><td>16 GB</td></tr>
+    <tr><td>Prostor na disku</td><td>130 GB (SSD)</td><td>130 GB (SSD)</td></tr>
+  </table></div>
+  <p class="opomba">Podatki so okvirni in povzeti po objavah ob izidu igre. Pred nakupom jih preveri na Steamu.</p>
+</section>
+
+<section id="nasveti" class="razdelek">
+  <h2>Nasveti za začetnike</h2>
+  <ol>
+    <li><strong>Opazuj nasprotnika.</strong> Vsak šef ima vzorce napadov, ki se jih naučiš z ponavljanjem.</li>
+    <li>Raje se <em>izmakni</em>, kot da bi blokiral – izmik je pogosto boljša izbira.</li>
+    <li>Počivaj ob svetiščih, kjer se obnovita zdravje in zaloga zdravilnega napitka.</li>
+    <li>Nadgradi orožje in opremo, ko zbereš dovolj materiala.</li>
+    <li>Preizkusi vse tri bojne drže in izberi tisto, ki ti najbolj ustreza.</li>
+    <li>Čarovnije uporabljaj premišljeno, ker se mana porablja hitro.</li>
+    <li>Raziskuj stranske poti, saj se tam skrivajo dodatni predmeti in tajni nasprotniki.</li>
+  </ol>
+</section>
+
+<section id="galerija" class="razdelek">
+  <h2>Galerija</h2>
+  <div class="galerija">
+    <figure>
+      <img src="images/slika1.svg" alt="Ilustracija Izbranca s palico na oblaku pred polno luno, obdanega z zlatimi vzorci oblakov">
+      <figcaption>Korak po oblaku</figcaption>
+    </figure>
+    <figure>
+      <img src="images/slika2.svg" alt="Ilustracija zlato-rdeče palice v krogih rdečega ognja">
+      <figcaption>Palica in obroč ognja</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="vprasanja" class="razdelek">
+  <h2>Pogosta vprašanja</h2>
+  <h3>Na katerih napravah lahko igram?</h3>
+  <p>Igra je na voljo za računalnik (Steam, Epic Games Store), PlayStation 5 in Xbox Series X|S.</p>
+  <h3>Ali moram poznati roman Potovanje na zahod?</h3>
+  <p>Ne, igro lahko igraš tudi brez tega znanja. Poznavanje romana pa pomaga pri razumevanju likov in namigov.</p>
+  <h3>Koliko časa traja igra?</h3>
+  <p>Glavna zgodba traja približno 30 do 40 ur, z raziskovanjem in stranskimi potmi pa precej več.</p>
+  <h3>Ali je igra le za enega igralca?</h3>
+  <p>Da, gre za enoigralsko igro brez spletnega načina.</p>
+  <h3>Je igra primerna za otroke?</h3>
+  <p>Ne, zaradi nasilja in mračnih prizorov je namenjena starejšim igralcem. Starostno oznako preveri pri prodajalcu.</p>
+</section>
+
+</main>
+
+<hr>
+
+<footer>
+  <p>Več o igri:
+    <a href="https://store.steampowered.com/app/2358720/Black_Myth_Wukong/" target="_blank" rel="noopener">Steam</a>
+    <a href="https://en.wikipedia.org/wiki/Black_Myth:_Wukong" target="_blank" rel="noopener">Wikipedija</a>
+  </p>
+  <p>Šolska projektna naloga – spletna stran je izdelana samo s HTML in CSS.</p>
+  <!-- Majhen podpis avtorja: s CSS je pritrjen v spodnji levi kot okna -->
+  <small class="podpis" lang="en">Made by Matjaž</small>
+</footer>
+
+<a class="na-vrh" href="#hero">Na vrh</a>
+
+</body>
+</html>

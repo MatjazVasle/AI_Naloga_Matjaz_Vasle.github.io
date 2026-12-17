@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1200">
+<defs>
+<linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120c0a"/><stop offset=".5" stop-color="#4a2418"/><stop offset="1" stop-color="#a5612b"/></linearGradient>
+<radialGradient id="s"><stop offset="0" stop-color="#f6dca0" stop-opacity=".55"/><stop offset="1" stop-color="#f6dca0" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="800" height="1200" fill="url(#n)"/>
+<circle cx="400" cy="420" r="400" fill="url(#s)"/>
+<circle cx="400" cy="420" r="160" fill="#f3d9a0"/>
+<path d="M0 760 L120 650 L250 720 L420 580 L580 700 L700 630 L800 690 V1200 H0Z" fill="#6b3b24" opacity=".8"/>
+<g fill="#0b0705"><circle cx="421" cy="527" r="10"/><path d="M409 600 L415 540 L427 540 L433 600Z"/><rect x="444" y="455" width="5" height="145"/></g>
+<path d="M0 860 L180 750 L330 830 L520 710 L700 820 L800 770 V1200 H0Z" fill="#35190f"/>
+<ellipse cx="400" cy="820" rx="520" ry="50" fill="#f3d9a0" opacity=".1"/>
+<path d="M0 990 L160 910 L300 960 L450 890 L620 970 L800 920 V1200 H0Z" fill="#120c09"/>
+</svg>
